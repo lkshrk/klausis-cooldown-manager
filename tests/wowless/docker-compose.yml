@@ -1,0 +1,13 @@
+services:
+  wowless:
+    image: ghcr.io/wowless/wowless-devcontainer:latest
+    volumes:
+      - ../../addon:/workspaces/kcdm/addon:ro
+      - ../wowless/KCDMTest:/workspaces/kcdm/tests/wowless/KCDMTest:ro
+      - wowless-build:/workspaces/wowless
+    working_dir: /workspaces/wowless
+    stdin_open: true
+    tty: true
+
+volumes:
+  wowless-build:

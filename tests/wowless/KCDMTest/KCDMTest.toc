@@ -1,0 +1,11 @@
+## Interface: 120000
+## Title: KCDM Integration Tests
+## Notes: Wowless integration tests for KCDM addon
+## Author: KCDM
+## Version: 1.0
+## OptionalDeps: KCDM
+## X-Test-Suite: KCDM
+
+# Test files
+init.lua
+testsuite.lua

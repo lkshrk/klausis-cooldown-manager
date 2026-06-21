@@ -1,0 +1,32 @@
+return {
+  _all = {
+    coverage = false,
+    lua = "lua5.1",
+    ["exclude-tags"] = { "skip" },
+  },
+  default = {
+    helper = "tests/helper.lua",
+    lpath = "./?.lua;./?/init.lua;./tests/?.lua;./tests/?/init.lua",
+    cpath = "",
+    pattern = "_spec",
+    ROOT = { "tests/spec" },
+    exclusion = { "tests/support", "tests/mocks" },
+  },
+  unit = {
+    ROOT = { "tests/spec/unit" },
+    tags = { "unit" },
+    ["exclude-tags"] = { "integration", "slow" },
+    coverage = true,
+    output = "gtest",
+  },
+  integration = {
+    ROOT = { "tests/spec/integration" },
+    tags = { "integration" },
+    ["keep-going"] = false,
+    verbose = true,
+  },
+  ci = {
+    output = "junit",
+    coverage = true,
+  },
+}
